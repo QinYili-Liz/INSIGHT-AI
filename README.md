@@ -16,6 +16,47 @@
 
 ---
 
+## 00 | Product Showcase · 产品展示
+
+**V0.3 development edition · Actual application screenshots / 实际运行截图**
+
+The dashboard presents six local demonstration reviews. The data engineering examples use a separate two-record controlled test dataset. These are simulated data, not representative market findings or measured business outcomes.
+
+首页使用6条本地模拟评论；数据工程展示使用独立的2条受控测试记录。以下均为实际软件运行截图，不代表真实市场研究结论或商业收益。
+
+### Dashboard · 驾驶舱总览
+
+Dynamic product and channel filters, four research metrics, and product rating visualization. 产品与渠道联动筛选、四项动态研究指标及产品评分可视化。
+
+![Dashboard 驾驶舱总览](docs/screenshots/01_dashboard.png)
+
+### Consumer Evidence & Data Center · 消费者证据与数据中心
+
+Source record IDs and original comments, plus a separate multi-format research data import interface. 原始评论及记录编号展示，以及独立的多格式研究数据导入入口。
+
+![Consumer evidence and data center 消费者证据与数据中心](docs/screenshots/02_evidence_and_data_center.png)
+
+<details>
+<summary>Data Engineering Showcase · 展开数据质量审计与清洗展示（3张截图）</summary>
+
+### Data Quality Audit · 数据质量审计
+
+![Quality audit 数据质量审计](docs/screenshots/03_quality_audit.png)
+
+### Cleaning Configuration · 数据清洗配置
+
+![Cleaning configuration 数据清洗配置](docs/screenshots/04_cleaning_configuration.png)
+
+### Cleaning Results · 数据清洗结果
+
+![Cleaning results 数据清洗结果](docs/screenshots/05_cleaning_results.png)
+
+The controlled test retained both records, performed six standardization operations, removed no records and reported no conversion errors. 受控测试保留2条记录，完成6次标准化操作，无记录删除及转换错误。
+
+</details>
+
+---
+
 ## 01 | Project Overview · 项目概述
 
 INSIGHT AI is an AI-assisted consumer intelligence and market strategy platform designed to transform fragmented research data into structured, traceable, and actionable business insights.
@@ -75,7 +116,7 @@ These are intended product benefits rather than measured commercial outcomes.
 
 ### Implemented · 已实现
 
-- Interactive research dashboard
+- Interactive research dashboard with four dynamic research KPIs and product/channel filters
 - CSV, Excel, JSON and TXT data ingestion
 - Automated data quality auditing
 - Missing value and duplicate record detection
@@ -83,7 +124,7 @@ These are intended product benefits rather than measured commercial outcomes.
 - Configurable numeric and date normalization
 - Research scenario recognition
 - Recommended data processing configurations
-- Original research text preservation
+- Original research text preservation and consistent protected-text rules across web audit and cleaning audits
 - Data cleaning operation logs
 - Source record traceability
 - CSV and JSON processing result export
@@ -92,7 +133,7 @@ These are intended product benefits rather than measured commercial outcomes.
 
 中文功能说明：
 
-- 交互式消费者研究驾驶舱
+- 交互式消费者研究驾驶舱：四项动态研究指标、产品与渠道联动筛选
 - CSV、Excel、JSON、TXT多格式数据导入
 - 自动化数据质量审计
 - 缺失值及重复记录检测
@@ -100,7 +141,7 @@ These are intended product benefits rather than measured commercial outcomes.
 - 可配置的数值及日期标准化
 - 研究场景适配
 - 数据处理规则自动推荐
-- 指定研究原文字段保护
+- 指定研究原文字段保护，网页审计与清洗前后审计采用一致的保护规则
 - 数据清洗操作日志
 - 原始记录位置追溯
 - CSV及JSON数据处理结果导出
@@ -148,9 +189,13 @@ flowchart TD
     C --> D[Data Quality Audit 数据质量审计]
     D --> E[Data Cleaning 数据清洗]
     E --> F[Post-cleaning Audit 清洗后审计]
-    F --> G[Interactive Dashboard 可视化驾驶舱]
     F --> H[Data Export 数据导出]
+    X[Local Demo Reviews 本地演示评论] --> G[Interactive Dashboard 可视化驾驶舱]
 ```
+
+The current dashboard reads local demonstration data independently of the upload and cleaning pipeline; uploaded research data is not yet automatically reflected in the dashboard KPIs.
+
+当前首页读取独立的本地演示数据，上传与清洗后的研究数据尚未自动联动首页指标。
 
 ### Target Architecture · 目标架构
 
@@ -221,29 +266,45 @@ INSIGHT AI emphasizes evidence integrity and responsible use of AI.
 
 ### Design Principles · 设计原则
 
-1\. Preserve original research evidence.
-2\. Maintain traceable source record references.
-3\. Separate observed facts from analytical hypotheses.
-4\. Calculate quantitative metrics from actual data.
-5\. Avoid unsupported consumer segmentation.
-6\. Do not fabricate citations or statistical results.
-7\. Require sufficient evidence before making conclusions.
-8\. Use independent validation for high-impact decisions.
+1. Preserve original research evidence.
+2. Maintain traceable source record references.
+3. Separate observed facts from analytical hypotheses.
+4. Calculate quantitative metrics from actual data.
+5. Avoid unsupported consumer segmentation.
+6. Do not fabricate citations or statistical results.
+7. Require sufficient evidence before making conclusions.
+8. Use independent validation for high-impact decisions.
 
 中文原则：
 
-1\. 严格保护研究原始证据。
-2\. 保留原始记录追溯信息。
-3\. 区分已验证事实与待验证假设。
-4\. 所有定量指标必须来自实际数据计算。
-5\. 避免证据不足的消费者分群。
-6\. 禁止虚构引用、统计结果及研究证据。
-7\. 根据证据充分程度形成研究结论。
-8\. 对重要商业判断引入独立审核机制。
+1. 严格保护研究原始证据。
+2. 保留原始记录追溯信息。
+3. 区分已验证事实与待验证假设。
+4. 所有定量指标必须来自实际数据计算。
+5. 避免证据不足的消费者分群。
+6. 禁止虚构引用、统计结果及研究证据。
+7. 根据证据充分程度形成研究结论。
+8. 对重要商业判断引入独立审核机制。
 
-Original text preservation and processing logs have been implemented and tested on small controlled datasets. Advanced AI evidence validation remains under development.
+Original text preservation and processing logs have been implemented and tested on small controlled datasets. Protected text retains leading and trailing spaces, line breaks and numeric-looking strings in the tested JSON export. Advanced AI evidence validation remains under development.
 
-原文保护及数据处理日志已在小规模受控测试数据中实现并验证，高级AI证据核验机制仍待开发。
+原文保护及数据处理日志已在小规模受控测试数据中实现并验证。受测 JSON 导出保留原文首尾空格、换行及数字形式字符串。高级 AI 证据核验机制仍待开发。
+
+### Quality Assurance · 阶段性测试成果
+
+| Test scenario 测试场景 | Observed result 实际结果 |
+|---|---|
+| Full demo dataset 全量演示数据 | 6 reviews / 3.83 mean rating / 3 products / 4 channels |
+| Single product 单产品筛选 | 2 reviews / 4.50 mean rating |
+| Product + channel 双条件筛选 | 1 review / 5.00 mean rating / R001 |
+| Empty filter result 空样本 | 0 reviews / N/A rating / empty-state messages |
+| Controlled cleaning 受控清洗 | 2 retained / 6 operations / 0 deletions / 0 conversion errors |
+| Pre- and post-cleaning audits 清洗前后审计 | Passed on the controlled test dataset 受控样本通过 |
+| JSON text preservation JSON原文保护 | Both test strings retained 两条测试原文完整保留 |
+
+These checks cover specific controlled cases, not exhaustive regression coverage. Clean-environment deployment, structured JSON schema validation and broader edge-case testing remain pending. Date strings are normalized to ISO format but may still be classified as text by the generic audit.
+
+以上仅为特定受控场景的测试结果，不代表全面回归测试已完成。独立环境部署、结构化 JSON Schema 审核及更广泛的边界测试仍待完成；日期字符串虽已标准化为 ISO 格式，通用审计仍可能将其识别为文本。
 
 ---
 
@@ -298,6 +359,13 @@ INSIGHT-AI/
 ├── README.md
 ├── .gitignore
 ├── .gitattributes
+├── docs/
+│   └── screenshots/
+│       ├── 01_dashboard.png
+│       ├── 02_evidence_and_data_center.png
+│       ├── 03_quality_audit.png
+│       ├── 04_cleaning_configuration.png
+│       └── 05_cleaning_results.png
 └── modules/
     ├── __init__.py
     ├── data_loader.py
@@ -337,7 +405,7 @@ python -m venv .venv
 For Windows:
 
 ```bat
-.venv\\Scripts\\activate
+.venv\Scripts\activate
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
@@ -377,6 +445,8 @@ A sanitized demonstration dataset, reproducible setup instructions, and clean-en
 - [x] Research scenario adaptation
 - [x] Original text preservation
 - [x] Processing logs and export
+- [x] Protected-text audit rule alignment 原文保护审计规则联动
+- [x] Controlled dashboard and JSON export regression checks 受控驾驶舱及JSON导出回归测试
 - [ ] Advanced research-aware quality validation
 - [ ] Comprehensive regression testing
 
@@ -407,7 +477,8 @@ A sanitized demonstration dataset, reproducible setup instructions, and clean-en
 - [ ] Advanced decision dashboard
 - [ ] Professional report export
 - [ ] Reproducible deployment
-- [ ] Product demonstration
+- [x] V0.3 dashboard visual refresh and screenshot demonstration V0.3界面升级及截图展示
+- [ ] Full product demonstration and public release 完整产品演示及公开发布
 
 ---
 

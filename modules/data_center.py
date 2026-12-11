@@ -294,7 +294,8 @@ def render_data_center():
         audit = audit_data(
             data,
             required_fields=required_fields,
-            id_field=id_field
+            id_field=id_field,
+            preserve_text_fields=settings["preserve_text_fields"]
         )
 
         show_audit_summary(audit)
