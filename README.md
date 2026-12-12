@@ -478,7 +478,8 @@ The repository does not include local research data or a reproducible sample dat
 - [ ] Professional report export
 - [ ] Reproducible deployment
 - [x] V0.3 dashboard visual refresh and screenshot demonstration V0.3界面升级及截图展示
-- [ ] Full product demonstration and public release 完整产品演示及公开发布
+- [x] Public GitHub repository release GitHub代码仓库公开发布
+- [ ] Full end-to-end product demonstration and production-ready release 完整端到端产品演示及正式产品发布
 
 ---
 
