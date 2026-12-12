@@ -414,11 +414,11 @@ python -m streamlit run app.py
 
 The current development version may depend on local demonstration datasets that are not included in this repository.
 
-A sanitized demonstration dataset, reproducible setup instructions, and clean-environment testing will be added before public release.
+The repository does not include local research data or a reproducible sample dataset. Setup instructions are provided below; clean-environment testing is still pending.
 
 当前开发版本可能依赖未上传至仓库的本地演示数据。
 
-正式公开前将补充安全的模拟数据、完整的运行环境配置说明，并进行独立环境运行测试。
+本仓库未包含本地研究数据或可复现的示例数据集。下方已提供环境配置说明；独立干净环境测试仍待完成。
 
 ---
 
