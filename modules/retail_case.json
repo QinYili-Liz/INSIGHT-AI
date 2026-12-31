@@ -1,0 +1,676 @@
+{
+  "version": "0.9.0",
+  "source_filename": "Online Retail.xlsx",
+  "workbook_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+  "source": {
+    "title": "Online Retail",
+    "author": "Daqing Chen (2015)",
+    "doi": "https://doi.org/10.24432/C5BW33",
+    "license": "CC BY 4.0",
+    "url": "https://archive.ics.uci.edu/dataset/352/online%2Bretail"
+  },
+  "methods": [
+    "交易行粒度；完全一致的八字段行按工作口径去重，不能确定原始业务上是否为重复扫描；保留去重前正向金额敏感性。",
+    "正向交易＝非C开头单号、数量>0、单价>0、时间/单号/商品编号有效。金额＝数量×单价，英镑；含运费、服务等可能的非商品项目，不称净营收或利润。",
+    "取消单负向金额单独呈现（C开头且数量<0、单价>0）；其他负向、零价等排除并计数，不假设均为退款，不将取消金额与销售自动相抵。",
+    "订单按单号去重；同订单不同客户编号时仅在整体订单统计计一次，客户分析排除该冲突订单；无客户编号不影响整体交易金额。",
+    "复购＝观察到至少两张正向订单的已识别客户比例，不是未来复购预测。RFM参照日＝最后正向交易日次日，R为距最近购买天数、F为订单数、M为正向金额。",
+    "RFM用明确规则划分：90天内且复购且金额≥客户金额第75百分位（nearest rank）为近期高价值；90天内其他复购、90天内单次、90天外为其余互斥组。非统计聚类。",
+    "次月复购：按首次观察购买月分组，有次月完整观察窗口才纳入分母，首月不保证真实首次购买；仅衡量次月有订单，不代表长期留存。",
+    "数据为历史零售交易，含批发客；不推断人口属性、购买动机、满意度、真实流失、利润或因果。最后月份不完整；不能直接比较整月销售。"
+  ],
+  "audit": {
+    "raw_rows": 541909,
+    "unique_rows": 536641,
+    "positive_rows": 524878,
+    "cancel_negative_rows": 9251,
+    "exact_duplicates": 5268,
+    "nonpositive_price_rows": 1176,
+    "positive_missing_customer_rows": 132186,
+    "other_negative_qty_rows": 1336,
+    "missing": {
+      "InvoiceNo": 0,
+      "StockCode": 0,
+      "Description": 1454,
+      "Quantity": 0,
+      "InvoiceDate": 0,
+      "UnitPrice": 0,
+      "CustomerID": 135080,
+      "Country": 0
+    },
+    "duplicate_positive_gbp": 24573.74,
+    "raw_positive_gbp": 10666684.544,
+    "cancel_negative_gbp": -893979.73,
+    "customer_conflict_orders": 0,
+    "unidentified_orders": 1428,
+    "multi_month_orders": 0
+  },
+  "summary": {
+    "start": "2010-12-01T08:26:00",
+    "end": "2011-12-09T12:50:00",
+    "reference_date": "2011-12-10",
+    "positive_gbp": 10642110.804,
+    "orders": 19960,
+    "units": 5572420,
+    "average_order_gbp": 533.1719,
+    "identified_customers": 4338,
+    "repeat_customers": 2845,
+    "repeat_pct": 65.5832,
+    "identified_line_value_pct": 83.5098,
+    "rfm_value_threshold_gbp": 1660.88,
+    "rfm_assigned_order_gbp": 8887208.894
+  },
+  "monthly": [
+    {
+      "month": "2010-12",
+      "gross_gbp": 821452.73,
+      "units": 358019,
+      "orders": 1559,
+      "share_pct": 7.7189
+    },
+    {
+      "month": "2011-01",
+      "gross_gbp": 689811.61,
+      "units": 387099,
+      "orders": 1086,
+      "share_pct": 6.4819
+    },
+    {
+      "month": "2011-02",
+      "gross_gbp": 522545.56,
+      "units": 282934,
+      "orders": 1100,
+      "share_pct": 4.9102
+    },
+    {
+      "month": "2011-03",
+      "gross_gbp": 716215.26,
+      "units": 376599,
+      "orders": 1454,
+      "share_pct": 6.73
+    },
+    {
+      "month": "2011-04",
+      "gross_gbp": 536968.491,
+      "units": 307953,
+      "orders": 1246,
+      "share_pct": 5.0457
+    },
+    {
+      "month": "2011-05",
+      "gross_gbp": 769296.61,
+      "units": 395001,
+      "orders": 1681,
+      "share_pct": 7.2288
+    },
+    {
+      "month": "2011-06",
+      "gross_gbp": 760547.01,
+      "units": 388511,
+      "orders": 1533,
+      "share_pct": 7.1466
+    },
+    {
+      "month": "2011-07",
+      "gross_gbp": 718076.121,
+      "units": 399693,
+      "orders": 1475,
+      "share_pct": 6.7475
+    },
+    {
+      "month": "2011-08",
+      "gross_gbp": 757841.38,
+      "units": 421020,
+      "orders": 1361,
+      "share_pct": 7.1212
+    },
+    {
+      "month": "2011-09",
+      "gross_gbp": 1056435.192,
+      "units": 569573,
+      "orders": 1837,
+      "share_pct": 9.9269
+    },
+    {
+      "month": "2011-10",
+      "gross_gbp": 1151263.73,
+      "units": 621029,
+      "orders": 2040,
+      "share_pct": 10.818
+    },
+    {
+      "month": "2011-11",
+      "gross_gbp": 1503866.78,
+      "units": 751377,
+      "orders": 2769,
+      "share_pct": 14.1313
+    },
+    {
+      "month": "2011-12",
+      "gross_gbp": 637790.33,
+      "units": 313612,
+      "orders": 819,
+      "share_pct": 5.9931
+    }
+  ],
+  "countries": [
+    {
+      "country": "United Kingdom",
+      "gross_gbp": 9001744.094,
+      "units": 4646906,
+      "orders": 18019,
+      "share_pct": 84.5861
+    },
+    {
+      "country": "Netherlands",
+      "gross_gbp": 285446.34,
+      "units": 200361,
+      "orders": 94,
+      "share_pct": 2.6822
+    },
+    {
+      "country": "EIRE",
+      "gross_gbp": 283140.52,
+      "units": 147007,
+      "orders": 288,
+      "share_pct": 2.6606
+    },
+    {
+      "country": "Germany",
+      "gross_gbp": 228678.4,
+      "units": 119154,
+      "orders": 457,
+      "share_pct": 2.1488
+    },
+    {
+      "country": "France",
+      "gross_gbp": 209625.37,
+      "units": 112060,
+      "orders": 392,
+      "share_pct": 1.9698
+    },
+    {
+      "country": "Australia",
+      "gross_gbp": 138453.81,
+      "units": 83891,
+      "orders": 57,
+      "share_pct": 1.301
+    },
+    {
+      "country": "Spain",
+      "gross_gbp": 61558.56,
+      "units": 27933,
+      "orders": 90,
+      "share_pct": 0.5784
+    },
+    {
+      "country": "Switzerland",
+      "gross_gbp": 57067.6,
+      "units": 30617,
+      "orders": 54,
+      "share_pct": 0.5362
+    },
+    {
+      "country": "Belgium",
+      "gross_gbp": 41196.34,
+      "units": 23237,
+      "orders": 98,
+      "share_pct": 0.3871
+    },
+    {
+      "country": "Sweden",
+      "gross_gbp": 38367.83,
+      "units": 36078,
+      "orders": 36,
+      "share_pct": 0.3605
+    },
+    {
+      "country": "Japan",
+      "gross_gbp": 37416.37,
+      "units": 26016,
+      "orders": 19,
+      "share_pct": 0.3516
+    },
+    {
+      "country": "Norway",
+      "gross_gbp": 36165.44,
+      "units": 19336,
+      "orders": 36,
+      "share_pct": 0.3398
+    },
+    {
+      "country": "Portugal",
+      "gross_gbp": 33683.05,
+      "units": 16231,
+      "orders": 58,
+      "share_pct": 0.3165
+    },
+    {
+      "country": "Finland",
+      "gross_gbp": 22546.08,
+      "units": 10704,
+      "orders": 41,
+      "share_pct": 0.2119
+    },
+    {
+      "country": "Singapore",
+      "gross_gbp": 21279.29,
+      "units": 5241,
+      "orders": 7,
+      "share_pct": 0.2
+    },
+    {
+      "country": "Channel Islands",
+      "gross_gbp": 20440.54,
+      "units": 9485,
+      "orders": 26,
+      "share_pct": 0.1921
+    },
+    {
+      "country": "Denmark",
+      "gross_gbp": 18955.34,
+      "units": 8235,
+      "orders": 18,
+      "share_pct": 0.1781
+    },
+    {
+      "country": "Italy",
+      "gross_gbp": 17483.24,
+      "units": 8112,
+      "orders": 38,
+      "share_pct": 0.1643
+    },
+    {
+      "country": "Hong Kong",
+      "gross_gbp": 15483.0,
+      "units": 4713,
+      "orders": 11,
+      "share_pct": 0.1455
+    },
+    {
+      "country": "Cyprus",
+      "gross_gbp": 13502.85,
+      "units": 6340,
+      "orders": 16,
+      "share_pct": 0.1269
+    },
+    {
+      "country": "Austria",
+      "gross_gbp": 10198.68,
+      "units": 4881,
+      "orders": 17,
+      "share_pct": 0.0958
+    },
+    {
+      "country": "Israel",
+      "gross_gbp": 8129.41,
+      "units": 4406,
+      "orders": 8,
+      "share_pct": 0.0764
+    },
+    {
+      "country": "Poland",
+      "gross_gbp": 7334.65,
+      "units": 3684,
+      "orders": 19,
+      "share_pct": 0.0689
+    },
+    {
+      "country": "Greece",
+      "gross_gbp": 4760.52,
+      "units": 1557,
+      "orders": 5,
+      "share_pct": 0.0447
+    },
+    {
+      "country": "Unspecified",
+      "gross_gbp": 4740.94,
+      "units": 3295,
+      "orders": 13,
+      "share_pct": 0.0445
+    },
+    {
+      "country": "Iceland",
+      "gross_gbp": 4310.0,
+      "units": 2458,
+      "orders": 7,
+      "share_pct": 0.0405
+    },
+    {
+      "country": "Canada",
+      "gross_gbp": 3666.38,
+      "units": 2763,
+      "orders": 6,
+      "share_pct": 0.0345
+    },
+    {
+      "country": "USA",
+      "gross_gbp": 3580.39,
+      "units": 2458,
+      "orders": 5,
+      "share_pct": 0.0336
+    },
+    {
+      "country": "Malta",
+      "gross_gbp": 2725.59,
+      "units": 970,
+      "orders": 5,
+      "share_pct": 0.0256
+    },
+    {
+      "country": "United Arab Emirates",
+      "gross_gbp": 1902.28,
+      "units": 982,
+      "orders": 3,
+      "share_pct": 0.0179
+    },
+    {
+      "country": "Lebanon",
+      "gross_gbp": 1693.88,
+      "units": 386,
+      "orders": 1,
+      "share_pct": 0.0159
+    },
+    {
+      "country": "Lithuania",
+      "gross_gbp": 1661.06,
+      "units": 652,
+      "orders": 4,
+      "share_pct": 0.0156
+    },
+    {
+      "country": "European Community",
+      "gross_gbp": 1300.25,
+      "units": 499,
+      "orders": 4,
+      "share_pct": 0.0122
+    },
+    {
+      "country": "Brazil",
+      "gross_gbp": 1143.6,
+      "units": 356,
+      "orders": 1,
+      "share_pct": 0.0107
+    },
+    {
+      "country": "RSA",
+      "gross_gbp": 1002.31,
+      "units": 351,
+      "orders": 1,
+      "share_pct": 0.0094
+    },
+    {
+      "country": "Czech Republic",
+      "gross_gbp": 826.74,
+      "units": 671,
+      "orders": 2,
+      "share_pct": 0.0078
+    },
+    {
+      "country": "Bahrain",
+      "gross_gbp": 754.14,
+      "units": 314,
+      "orders": 3,
+      "share_pct": 0.0071
+    },
+    {
+      "country": "Saudi Arabia",
+      "gross_gbp": 145.92,
+      "units": 80,
+      "orders": 1,
+      "share_pct": 0.0014
+    }
+  ],
+  "top_products": [
+    {
+      "stock_code": "DOT",
+      "description": "DOTCOM POSTAGE",
+      "gross_gbp": 206248.77,
+      "units": 706,
+      "share_pct": 1.938
+    },
+    {
+      "stock_code": "22423",
+      "description": "REGENCY CAKESTAND 3 TIER",
+      "gross_gbp": 174156.54,
+      "units": 13851,
+      "share_pct": 1.6365
+    },
+    {
+      "stock_code": "23843",
+      "description": "PAPER CRAFT , LITTLE BIRDIE",
+      "gross_gbp": 168469.6,
+      "units": 80995,
+      "share_pct": 1.583
+    },
+    {
+      "stock_code": "85123A",
+      "description": "WHITE HANGING HEART T-LIGHT HOLDER",
+      "gross_gbp": 104462.75,
+      "units": 37641,
+      "share_pct": 0.9816
+    },
+    {
+      "stock_code": "47566",
+      "description": "PARTY BUNTING",
+      "gross_gbp": 99445.23,
+      "units": 18283,
+      "share_pct": 0.9345
+    },
+    {
+      "stock_code": "85099B",
+      "description": "JUMBO BAG RED RETROSPOT",
+      "gross_gbp": 94159.81,
+      "units": 48371,
+      "share_pct": 0.8848
+    },
+    {
+      "stock_code": "23166",
+      "description": "MEDIUM CERAMIC TOP STORAGE JAR",
+      "gross_gbp": 81700.92,
+      "units": 78033,
+      "share_pct": 0.7677
+    },
+    {
+      "stock_code": "POST",
+      "description": "POSTAGE",
+      "gross_gbp": 78101.88,
+      "units": 3150,
+      "share_pct": 0.7339
+    },
+    {
+      "stock_code": "M",
+      "description": "Manual",
+      "gross_gbp": 77750.27,
+      "units": 6984,
+      "share_pct": 0.7306
+    },
+    {
+      "stock_code": "23084",
+      "description": "RABBIT NIGHT LIGHT",
+      "gross_gbp": 66870.03,
+      "units": 30739,
+      "share_pct": 0.6284
+    },
+    {
+      "stock_code": "22086",
+      "description": "PAPER CHAIN KIT 50'S CHRISTMAS",
+      "gross_gbp": 64875.59,
+      "units": 19329,
+      "share_pct": 0.6096
+    },
+    {
+      "stock_code": "84879",
+      "description": "ASSORTED COLOUR BIRD ORNAMENT",
+      "gross_gbp": 58927.62,
+      "units": 36362,
+      "share_pct": 0.5537
+    },
+    {
+      "stock_code": "79321",
+      "description": "CHILLI LIGHTS",
+      "gross_gbp": 54096.36,
+      "units": 10302,
+      "share_pct": 0.5083
+    },
+    {
+      "stock_code": "22502",
+      "description": "PICNIC BASKET WICKER SMALL",
+      "gross_gbp": 51408.77,
+      "units": 1937,
+      "share_pct": 0.4831
+    },
+    {
+      "stock_code": "22197",
+      "description": "POPCORN HOLDER",
+      "gross_gbp": 51334.47,
+      "units": 56898,
+      "share_pct": 0.4824
+    },
+    {
+      "stock_code": "23298",
+      "description": "SPOTTY BUNTING",
+      "gross_gbp": 43148.18,
+      "units": 8466,
+      "share_pct": 0.4054
+    },
+    {
+      "stock_code": "22386",
+      "description": "JUMBO BAG PINK POLKADOT",
+      "gross_gbp": 42401.01,
+      "units": 21448,
+      "share_pct": 0.3984
+    },
+    {
+      "stock_code": "23203",
+      "description": "JUMBO BAG VINTAGE DOILY",
+      "gross_gbp": 42030.34,
+      "units": 20485,
+      "share_pct": 0.3949
+    },
+    {
+      "stock_code": "21137",
+      "description": "BLACK RECORD COVER FRAME",
+      "gross_gbp": 40633.38,
+      "units": 11651,
+      "share_pct": 0.3818
+    },
+    {
+      "stock_code": "23284",
+      "description": "DOORMAT KEEP CALM AND COME IN",
+      "gross_gbp": 38133.64,
+      "units": 5487,
+      "share_pct": 0.3583
+    }
+  ],
+  "segments": [
+    {
+      "segment": "90天外购买",
+      "customers": 1449,
+      "gross_gbp": 1032542.291,
+      "orders": 2688,
+      "customer_share_pct": 33.4025
+    },
+    {
+      "segment": "近期其他复购",
+      "customers": 1271,
+      "gross_gbp": 1040946.312,
+      "orders": 4342,
+      "customer_share_pct": 29.2992
+    },
+    {
+      "segment": "近期单次购买",
+      "customers": 646,
+      "gross_gbp": 257749.761,
+      "orders": 646,
+      "customer_share_pct": 14.8917
+    },
+    {
+      "segment": "近期高价值复购",
+      "customers": 972,
+      "gross_gbp": 6555970.53,
+      "orders": 10856,
+      "customer_share_pct": 22.4066
+    }
+  ],
+  "cohorts": [
+    {
+      "first_observed_month": "2010-12",
+      "eligible_customers": 885,
+      "next_month_buyers": 324,
+      "next_month_pct": 36.6102
+    },
+    {
+      "first_observed_month": "2011-01",
+      "eligible_customers": 417,
+      "next_month_buyers": 92,
+      "next_month_pct": 22.0624
+    },
+    {
+      "first_observed_month": "2011-02",
+      "eligible_customers": 380,
+      "next_month_buyers": 71,
+      "next_month_pct": 18.6842
+    },
+    {
+      "first_observed_month": "2011-03",
+      "eligible_customers": 452,
+      "next_month_buyers": 68,
+      "next_month_pct": 15.0442
+    },
+    {
+      "first_observed_month": "2011-04",
+      "eligible_customers": 300,
+      "next_month_buyers": 64,
+      "next_month_pct": 21.3333
+    },
+    {
+      "first_observed_month": "2011-05",
+      "eligible_customers": 284,
+      "next_month_buyers": 54,
+      "next_month_pct": 19.0141
+    },
+    {
+      "first_observed_month": "2011-06",
+      "eligible_customers": 242,
+      "next_month_buyers": 42,
+      "next_month_pct": 17.3554
+    },
+    {
+      "first_observed_month": "2011-07",
+      "eligible_customers": 188,
+      "next_month_buyers": 34,
+      "next_month_pct": 18.0851
+    },
+    {
+      "first_observed_month": "2011-08",
+      "eligible_customers": 169,
+      "next_month_buyers": 35,
+      "next_month_pct": 20.7101
+    },
+    {
+      "first_observed_month": "2011-09",
+      "eligible_customers": 299,
+      "next_month_buyers": 70,
+      "next_month_pct": 23.4114
+    },
+    {
+      "first_observed_month": "2011-10",
+      "eligible_customers": 358,
+      "next_month_buyers": 86,
+      "next_month_pct": 24.0223
+    }
+  ],
+  "checks": {
+    "raw_rows_reconcile": true,
+    "classified_rows_reconcile": true,
+    "positive_value_reconcile": true,
+    "month_value_reconcile": true,
+    "country_value_reconcile": true,
+    "product_value_reconcile": true,
+    "order_value_reconcile": true,
+    "segments_reconcile": true,
+    "customer_orders_reconcile": true,
+    "cohorts_bounded": true
+  }
+}

@@ -101,7 +101,12 @@ def show_audit_summary(audit):
             audit.get("duplicate_row_count", 0)
         )
 
-    with st.expander("查看完整审计报告"):
+    issue_labels = {"missing_required_fields":"缺少必要列","missing_values":"存在空值","mixed_data_types":"同一列混用不同数据类型","duplicate_rows":"完全重复的记录","id_field_not_found":"指定编号列不存在","missing_ids":"记录编号缺失","duplicate_ids":"编号重复","empty_dataset":"没有数据记录","empty_text":"文本为空","schema_validation_required":"需要按实际数据结构检查"}
+    levels={"error":"需处理","warning":"需核对","info":"提示"}
+    if audit.get("issues"):
+        st.dataframe([{"级别":levels.get(i.get("severity"),i.get("severity","")),"问题":issue_labels.get(i.get("type"),i.get("type","")),"涉及列":i.get("column") or i.get("field") or "、".join(i.get("fields",[])),"数量":i.get("count")} for i in audit["issues"]],hide_index=True,width="stretch")
+        st.caption("请根据实际业务含义修正；空值与重复编号不一定可以直接删除。")
+    with st.expander("查看完整审计报告（技术详情）"):
 
         st.code(
             json.dumps(
@@ -135,9 +140,8 @@ def render_data_center():
 
     st.header("数据导入与质量管理中心")
 
-    st.caption(
-        "INSIGHT AI · Data Engineering"
-    )
+    st.caption("适合已有原始资料：检查空白、重复、编号和数据格式，查看清洗前后差异，再导出新文件。全程在本机执行，不改动原文件。")
+    st.info("操作顺序：选择资料类型 → 上传文件 → 核对字段 → 查看清洗结果 → 下载。")
 
     research_type = st.selectbox(
         "选择研究数据类型",
@@ -152,6 +156,13 @@ def render_data_center():
         key="dc_research_type"
     )
 
+    from modules.workbench_ui import survey_demo
+    from pathlib import Path
+    with st.expander("没有文件？下载模拟资料练习"):
+        st.download_button("下载模拟评论 CSV", (Path(__file__).resolve().parents[1]/"docs"/"synthetic_reviews.csv").read_bytes(), "synthetic_reviews.csv", "text/csv",key="dc_demo_reviews")
+        st.download_button("下载模拟问卷 CSV",survey_demo(),"synthetic_survey_demo.csv","text/csv",key="dc_demo_survey")
+        st.caption("示例均为虚构数据。下载后将类型切换为对应资料，再上传；不会生成真实市场结论。")
+    st.caption("支持 CSV、Excel（XLSX）、JSON 和 TXT；表格首行应为列名，后续每行一条记录。Word/文本 PDF 请到专业研究工作室。")
     uploaded_file = st.file_uploader(
         "上传研究数据文件",
         type=["csv", "xlsx", "json", "txt"],
@@ -229,9 +240,14 @@ def render_data_center():
             "部分必要字段尚未匹配，请检查数据结构。"
         )
 
+    from modules.usability import ROLE_LABELS
+    if settings["matched_fields"]:
+        st.dataframe([{"业务含义":ROLE_LABELS.get(role,role),"对应表格列":field} for role,field in settings["matched_fields"].items()],hide_index=True,width="stretch")
+    if settings["missing_required_roles"]:
+        st.caption("尚未匹配："+ "、".join(ROLE_LABELS.get(r,r) for r in settings["missing_required_roles"]))
     with st.expander(
-        "查看自动字段匹配与推荐配置",
-        expanded=True
+        "高级详情：字段匹配与推荐配置",
+        expanded=False
     ):
 
         st.code(
@@ -274,7 +290,7 @@ def render_data_center():
             default_id = None
 
         id_field = st.selectbox(
-            "唯一标识字段（可选）",
+            "每条记录的唯一编号列（可选）",
             id_options,
             index=id_options.index(default_id),
             format_func=lambda x: (
@@ -284,7 +300,7 @@ def render_data_center():
         )
 
         required_fields = st.multiselect(
-            "必要字段（可选）",
+            "不能留空的关键列（可选）",
             columns,
             default=settings[
                 "recommended_required_fields"
@@ -315,7 +331,7 @@ def render_data_center():
         ]
 
         numeric_fields = st.multiselect(
-            "需要转换为数值的字段",
+            "需要转成数字的列（如评分、金额）",
             available_fields,
             default=default_numeric,
             key=f"dc_numeric_fields_{config_key}_{id_field}"
@@ -334,7 +350,7 @@ def render_data_center():
         ]
 
         date_fields = st.multiselect(
-            "需要标准化的日期字段",
+            "需要统一日期格式的列",
             available_date_fields,
             default=default_dates,
             key=f"dc_date_fields_{config_key}_{id_field}_{numeric_fields}"
@@ -453,7 +469,19 @@ def render_data_center():
                     language="json"
                 )
 
-        st.subheader("06 数据导出")
+        # V07 SOURCE BRIDGE
+        if research_type == "消费者评论":
+            from modules.research_bridge import render_transfer
+
+            render_transfer(
+                data,
+                result,
+                settings,
+                id_field,
+                config_key
+            )
+
+        st.subheader("下载清洗结果")
 
         if status == "needs_review":
             st.warning(
@@ -462,7 +490,7 @@ def render_data_center():
             )
 
         st.download_button(
-            "下载清洗后CSV",
+            "下载清洗后表格（CSV，可用 Excel 打开）",
             data=export_csv(cleaned),
             file_name="cleaned_data.csv",
             mime="text/csv",
@@ -470,7 +498,7 @@ def render_data_center():
         )
 
         st.download_button(
-            "下载完整数据处理记录",
+            "下载完整处理记录（JSON，供复核）",
             data=json.dumps(
                 result,
                 ensure_ascii=False,
@@ -505,7 +533,7 @@ def render_data_center():
 
         st.info(
             "原始文本保持不变。"
-            "后续将接入定性研究与文本编码引擎。"
+            "如需从原文分析观点与痛点，请在专业研究工作室选择定性资料分析，上传或粘贴原文。"
         )
 
     else:

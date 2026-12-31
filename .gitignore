@@ -1,55 +1,38 @@
-# Python virtual environments
 .venv/
-venv/
-env/
-
-# Python cache
 __pycache__/
 *.pyc
-*.pyo
-.pytest_cache/
-
-# AI development tools
-.workbuddy/
-
-# Environment variables and secrets
 .env
 .env.*
-!.env.example
 .streamlit/secrets.toml
-secrets.json
-credentials.json
-*.pem
-*.key
-
-# Local research data
-/data/
-/常用提示词/
-
-# Local databases
+data/
 *.db
-*.db-journal
-*.db-wal
-*.db-shm
 *.sqlite
 *.sqlite3
-
-# Logs and temporary files
+*.key
+*.pem
+*.ifpkg
+*_SOURCE.zip
 *.log
-*.tmp
-*.bak
+insight_evidence_index.json
+cleaned_evidence_index.json
+INSIGHT_AI_report.*
+INSIGHT_AI_retail.*
+research_studio*.json
 
-# Local backups and outputs
-backups/
-backup/
-exports/
-outputs/
+# Private execution exports and local models
+*.wav
+*.mp3
+interview_notes.txt
+interview_recording.wav
+research_design.docx
+research_preview.html
+research_execution.xlsx
+research_import_draft.txt
+research_batches.zip
+ocr_review.txt
+models/
 
-# Operating system files
-.DS_Store
-Thumbs.db
-Desktop.ini
-
-# IDE settings
-.vscode/
-.idea/
+# V1.3 private cleaning exports
+insight_cleaning.xlsx
+insight_cleaned_data.xlsx
+insight_analysis_data.xlsx
